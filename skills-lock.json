@@ -1,0 +1,144 @@
+{
+  "version": 2,
+  "_note": "Sanitised copy of the source workspace skills lock. Local scratch paths replaced with upstream notes; install current versions from upstream (see THIRD_PARTY.md). Vendored core skills (cut-silences, cut-mistakes, beats) ship inside skills/talking-head-ve/.",
+  "skills": {
+    "animated-svg": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "auto-editor-transcribe": {
+      "source": "WyattBlue/auto-editor",
+      "sourceType": "github",
+      "skillPath": "skills/auto-editor-transcribe/SKILL.md"
+    },
+    "broll": {
+      "source": "Melvynx/video-agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/broll/SKILL.md"
+    },
+    "cut-mistakes": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "cut-silences": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "design-engineering": {
+      "source": "AgentsORG/design-engineering",
+      "sourceType": "github",
+      "skillPath": "skills/design-engineering/SKILL.md"
+    },
+    "edit-video": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "gsap": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "huashu-design": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "hyperframes": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "hyperframes-cli": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "hyperframes-motion-library": {
+      "source": "nutllwhy/hyperframes-motion-library",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
+    },
+    "hyperframes-registry": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "hyperframes-video-beats": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "make-a-video": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "media-use": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/media-use/SKILL.md"
+    },
+    "motion-showreel": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "product-launch-motion": {
+      "source": "AbubakrChan/product-launch-motion",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
+    },
+    "reelforge": {
+      "source": "gongnyang/reelforge",
+      "sourceType": "github",
+      "skillPath": "skills/reelforge/SKILL.md"
+    },
+    "remotion-captions": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-captions/SKILL.md"
+    },
+    "remotion-create": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-create/SKILL.md"
+    },
+    "remotion-render": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-render/SKILL.md"
+    },
+    "saas-motion-video": {
+      "source": "tugrawork-creator/saas-motion-kit",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/saas-motion-video/SKILL.md"
+    },
+    "short-form-edit": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "short-form-video": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "sound-design-foley": {
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github",
+      "skillPath": "skills/production/audio-craft/sound-design-foley/SKILL.md"
+    },
+    "style-library": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "video-edit": {
+      "source": "gencraft-labs/skills",
+      "sourceType": "github",
+      "skillPath": "video-edit/SKILL.md"
+    },
+    "video-storytelling": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "website-to-hyperframes": {
+      "source": "upstream kit (local scratch in source workspace; see THIRD_PARTY.md)",
+      "sourceType": "local-vendored-or-upstream"
+    },
+    "youtube-scriptwriting": {
+      "source": "cdeistopened/skill-stack",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/youtube-scriptwriting/SKILL.md"
+    }
+  }
+}

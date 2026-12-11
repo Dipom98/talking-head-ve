@@ -1,0 +1,14 @@
+:root {
+  --bg-canvas: #0B1120;
+  --glass-bg: rgba(15, 23, 42, 0.86);
+  --ink-primary: #F8FAFC;
+  --accent-azure: #38BDF8;
+  --accent-gold: #FACC15;
+  --accent-red: #EF4444;
+  --accent-green: #22C55E;
+  --paper-bg: #F6F1E7;
+  --paper-ink: #111827;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

@@ -1,0 +1,14 @@
+:root {
+  --stage-bg: #FAF8F2;
+  --stage-glow-gold: rgba(250, 204, 21, 0.28);
+  --stage-glow-peach: rgba(253, 186, 116, 0.16);
+  --tile-bg: #FFFFFF;
+  --tile-radius: 24px;
+  --tile-shadow: 0 26px 60px rgba(15, 23, 42, 0.10);
+  --ink-dark: #111827;
+  --highlight-gold: #D99B00;
+  --badge-yellow: #FACC15;
+  --badge-red: #EF4444;
+  --font-headline: 'Plus Jakarta Sans', sans-serif;
+  --font-tag: 'JetBrains Mono', monospace;
+}

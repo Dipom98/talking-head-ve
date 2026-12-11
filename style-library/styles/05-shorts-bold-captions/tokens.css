@@ -1,0 +1,20 @@
+:root {
+  --shorts-width: 1080px;
+  --shorts-height: 1920px;
+  --safe-left: 64px;
+  --safe-right: 140px;
+  --safe-top: 150px;
+  --captions-bottom: 350px;
+
+  --bg-canvas: #0B1120;
+  --text-white: #FFFFFF;
+  --pop-yellow: #FACC15;
+  --pop-cyan: #38BDF8;
+  --pop-red: #EF4444;
+  --pop-green: #22C55E;
+  --accent-azure: #0284C7;
+  --glass-dark: rgba(11, 17, 32, 0.86);
+
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

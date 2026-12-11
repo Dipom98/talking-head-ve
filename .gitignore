@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+out/
+.DS_Store
+*.log
+# credentials — never commit
+.youtube-oauth/
+client_secret*.json
+tokens.json
+# media / renders — keep the repo light
+*.mp4
+*.mov
+*.wav
+!assets/sfx/*.wav
+*.srt
+video-projects/*/assets/*.mp4
+video-projects/*/renders/
+video-projects/*/.hyperframes/

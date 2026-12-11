@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "styles": [
+    {
+      "id": "01-doc-classic",
+      "shortName": "Style 1",
+      "title": "Classic Documentary Overlay",
+      "colorPipeline": "FFmpeg HLG->bt709 Option C grade (curves + contrast + vignette)",
+      "layoutMode": "Full-screen A-roll (108-112% punch-ins) + frosted dark glass overlays + pathway + paper takeover + full-screen B-roll",
+      "template": "style-library/styles/01-doc-classic/template.html"
+    },
+    {
+      "id": "02-iphone-clean-left",
+      "shortName": "Style 2",
+      "title": "Clean Left-Flank Native Overlay",
+      "colorPipeline": "Native ColorSync SDR (avconvert -p Preset1920x1080, zero LUT/curves/vignette)",
+      "layoutMode": "Full-screen native A-roll + transparent open typography (no box) + strict left-flank cards (<=500px) + collapsing paper side ledger + zero cards on B-roll",
+      "template": "style-library/styles/02-iphone-clean-left/template.html"
+    },
+    {
+      "id": "03-cream-morph-pip",
+      "shortName": "Style 3",
+      "title": "Warm-Cream Morphing PiP Studio",
+      "colorPipeline": "Native ColorSync SDR (avconvert -p Preset1920x1080)",
+      "layoutMode": "Warm #FAF8F2 stage; A-roll morphs full-screen -> rounded card -> split beside framed B-roll -> bottom-right PiP -> full",
+      "template": "style-library/styles/03-cream-morph-pip/template.html"
+    },
+    {
+      "id": "04-halfscreen-crop-split",
+      "shortName": "Style 4",
+      "title": "Full-Body Cropped Split-Screen Studio",
+      "colorPipeline": "Native ColorSync SDR (avconvert -p Preset1920x1080)",
+      "layoutMode": "Transient split bursts (~5-8s hold): A-roll crops at 100% full height in right 960x1080 only when new info appears, then back to 1920x1080 full screen",
+      "template": "style-library/styles/04-halfscreen-crop-split/template.html"
+    },
+    {
+      "id": "05-shorts-bold-captions",
+      "shortName": "Style 5",
+      "title": "Bold Catchy Shorts (1080x1920)",
+      "colorPipeline": "Native SDR, 9:16 face-centred crop",
+      "layoutMode": "Hook badge (0-3.4s) + 100<->110% punch-ins + whip/zoom B-roll cutaways + huge active-word captions; platform safe-box respected",
+      "template": "style-library/styles/05-shorts-bold-captions/template.html"
+    }
+  ]
+}

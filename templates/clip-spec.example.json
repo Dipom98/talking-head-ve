@@ -1,0 +1,30 @@
+{
+  "_comment": "Example clip-spec for scripts/build-short.mjs — replace every value. Times are seconds on the SOURCE (cleaned long-form) timeline. B-roll/SFX/bgm paths are relative to the clips/ folder.",
+  "id": "clip-01",
+  "slugPrefix": "my-video",
+  "title": "Short title shown on upload",
+  "kicker": "YOUR HOOK KICKER",
+  "hookTitle": "Curiosity question for the first 3 seconds?",
+  "sourceVideo": "../../my-video/assets/my-video.clean.mp4",
+  "transcriptPath": "../assets/transcript.json",
+  "start": 60.85,
+  "end": 104.7,
+  "focusX": "60%",
+  "focusY": "25%",
+  "bgm": "../assets/music/bgm.mp3",
+  "punchIns": [
+    { "time": 6.2, "scale": 1.1 },
+    { "time": 20.5, "scale": 1.0 },
+    { "time": 29.8, "scale": 1.1 },
+    { "time": 41.0, "scale": 1.0 }
+  ],
+  "broll": [
+    { "src": "../assets/broll/city_bus.mp4", "start": 3.5, "duration": 3.2, "mediaStart": 4, "transition": "whip-right", "focus": "50% 50%" },
+    { "src": "../assets/broll/euro_cash.mp4", "start": 16.5, "duration": 3.4, "mediaStart": 1, "transition": "zoom-in", "focus": "50% 50%" }
+  ],
+  "sfx": [
+    { "time": 0.12, "file": "pop_clean.wav", "volume": 0.24 },
+    { "time": 3.45, "file": "whoosh_subtle.wav", "volume": 0.22 },
+    { "time": 41.8, "file": "coin.wav", "volume": 0.26 }
+  ]
+}

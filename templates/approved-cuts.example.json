@@ -1,0 +1,7 @@
+{
+  "_comment": "Approved mistake cuts for skills/talking-head-ve/scripts/apply-cuts.mjs. start/end are seconds on the INPUT (silenced) transcript/video timeline. Only approved, in-context-reviewed cuts belong here.",
+  "cuts": [
+    { "start": 100.93, "end": 101.06, "reason": "stutter: repeated word" },
+    { "start": 388.7, "end": 389.4, "reason": "false start, clean restart follows" }
+  ]
+}

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Half-Screen Cropped Split Motion Test (20.5s)</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap");
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #FAF8F2; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; }
+    [data-composition-id="motion-half-test"] {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(250, 204, 21, 0.25) 0%, rgba(250, 204, 21, 0) 44%),
+        radial-gradient(circle at 38% 92%, rgba(253, 186, 116, 0.16) 0%, rgba(253, 186, 116, 0) 40%),
+        #FAF8F2;
+    }
+
+    /* Right-half full-height cropped talking head (100% pure GPU translateX, zero video shrinking!) */
+    .aroll-box {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      box-shadow: -22px 0 54px rgba(15, 23, 42, 0.18);
+      z-index: 3;
+    }
+    .aroll-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+      display: block;
+    }
+    .seam-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, rgba(250,204,21,0.85) 0%, rgba(255,255,255,0.65) 100%);
+      opacity: 0;
+      z-index: 4;
+    }
+
+    /* Left-Half Dedicated Motion Graphics Stage (x: 0..960) */
+    .left-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 960px;
+      height: 1080px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Scene 1: Search bar + headline */
+    .q-wrap {
+      position: absolute;
+      width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      opacity: 0;
+      padding-bottom: 50px;
+    }
+    .search-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 28px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.09);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .search-txt { font-size: 26px; font-weight: 700; color: #111827; }
+    .big-head {
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #111827;
+      text-transform: uppercase;
+    }
+    .gold { color: #D99B00; }
+    .red { color: #DC2626; }
+
+    /* Scene 2: Framed B-Roll window inside left half */
+    .broll-wrap {
+      position: absolute;
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding-bottom: 60px;
+      opacity: 0;
+    }
+    .broll-card {
+      position: relative;
+      width: 800px;
+      height: 490px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0F172A;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 26px 58px rgba(15, 23, 42, 0.14);
+    }
+    .broll-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .broll-pill {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .broll-dot { width: 9px; height: 9px; border-radius: 50%; background: #D99B00; }
+    .split-head {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #111827;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Scene 3 & 4: Floating White Tiles centered in Left Half */
+    .tiles-block {
+      position: absolute;
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 38px;
+      padding-bottom: 65px;
+    }
+    .tiles-row { display: flex; align-items: center; justify-content: center; gap: 30px; }
+    .tile {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.10), 0 4px 12px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0;
+    }
+    .tile.hidden { display: none; }
+    .tile-icon { width: 70px; height: 70px; color: #111827; }
+    .tile-label { font-size: 29px; font-weight: 800; letter-spacing: -0.02em; color: #111827; text-align: center; }
+    .badge {
+      position: absolute;
+      top: -13px;
+      right: -13px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      border: 3px solid #FAF8F2;
+    }
+    .badge.yellow { background: #FACC15; color: #111827; }
+    .badge.red-x { background: #EF4444; color: #FFFFFF; }
+    .center-headline {
+      font-size: 50px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #111827;
+      text-transform: uppercase;
+      text-align: center;
+      display: none;
+      opacity: 0;
+    }
+
+    /* Clean high-contrast captions */
+    .cap-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 40px;
+      display: flex;
+      justify-content: center;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .cap-group { position: absolute; bottom: 0; opacity: 0; visibility: hidden; }
+    .cap-pill {
+      display: inline-flex;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 14px;
+      background: rgba(17, 24, 39, 0.90);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.24);
+    }
+    .cap-word { font-size: 34px; font-weight: 700; color: #F8FAFC; }
+  </style>
+</head>
+<body>
+  <div data-composition-id="motion-half-test" data-start="0" data-duration="20.50" data-width="1920" data-height="1080">
+    <!-- Morphing Half-Screen Cropped Talking Head (speaker stays 100% life-size!) -->
+    <div class="aroll-box" id="aroll-box" data-layout-allow-overflow>
+      <video class="aroll-vid" id="aroll-vid" data-start="0" data-duration="20.50" data-media-start="14.80" data-track-index="0" src="assets/Partime_job.clean.mp4" muted playsinline></video>
+      <div class="seam-accent" id="seam"></div>
+    </div>
+
+    <!-- Left-Half Motion Graphics Stage (x: 0..960) -->
+    <div class="left-stage">
+      <!-- Scene 1 -->
+      <div class="q-wrap" id="q-wrap">
+        <div class="search-pill">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7.5"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <span class="search-txt">Can students survive on 20 hrs/wk?</span>
+        </div>
+        <div class="big-head">BEFORE MOVING,<br>I ASKED <span class="gold">THIS.</span></div>
+      </div>
+
+      <!-- Scene 2 -->
+      <div class="broll-wrap" id="broll-wrap">
+        <div class="broll-card">
+          <video id="br-vid" data-start="4.90" data-duration="5.10" data-media-start="3.00" data-track-index="1" src="assets/broll/01_students_study_159029.mp4" muted playsinline></video>
+          <div class="broll-pill"><div class="broll-dot"></div><span>student research</span></div>
+        </div>
+        <div class="split-head">TOO MANY MIXED <span class="gold">ANSWERS.</span></div>
+      </div>
+
+      <!-- Scene 3 & 4 -->
+      <div class="tiles-block">
+        <div class="tiles-row">
+          <div class="tile" id="tile-nope">
+            <div class="badge red-x">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line>
+              </svg>
+            </div>
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <div class="tile-label">not possible</div>
+          </div>
+
+          <div class="tile hidden" id="tile-2k">
+            <div class="badge yellow">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="3"></rect>
+              <polygon points="10 9 16 12 10 15 10 9" fill="currentColor"></polygon>
+            </svg>
+            <div class="tile-label">€2,000 / mo</div>
+          </div>
+
+          <div class="tile hidden" id="tile-25k">
+            <div class="badge yellow">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M15 8.5a4 4 0 1 0 0 7"></path>
+              <line x1="7" y1="10.8" x2="13" y2="10.8"></line>
+              <line x1="7" y1="13.2" x2="13" y2="13.2"></line>
+            </svg>
+            <div class="tile-label">€2,500 / mo</div>
+          </div>
+        </div>
+
+        <div class="center-headline" id="hl-nope">SOME SAID <span class="red">IMPOSSIBLE.</span></div>
+        <div class="center-headline" id="hl-2k">OTHERS CLAIMED <span class="gold">THIS.</span></div>
+      </div>
+    </div>
+
+    <!-- Captions -->
+    <div class="cap-wrap" id="cap-wrap" data-layout-ignore></div>
+
+    <!-- Audio Tracks -->
+    <audio id="aud-aroll" data-start="0" data-duration="20.50" data-media-start="14.80" data-track-index="4" src="assets/Partime_job.clean.mp4" data-volume="1"></audio>
+    <audio id="aud-bgm" data-timeline-role="music" data-start="0" data-duration="20.50" data-media-start="14.80" data-track-index="5" src="assets/music/bgm_ducked.wav" data-volume="1"></audio>
+    <audio id="sfx-1" data-start="1.15" data-duration="0.42" data-track-index="6" src="assets/sfx/whoosh_subtle.wav" data-volume="0.22"></audio>
+    <audio id="sfx-2" data-start="5.05" data-duration="0.60" data-track-index="6" src="assets/sfx/pop_clean.wav" data-volume="0.22"></audio>
+    <audio id="sfx-3" data-start="9.75" data-duration="0.60" data-track-index="6" src="assets/sfx/pop_clean.wav" data-volume="0.22"></audio>
+    <audio id="sfx-4" data-start="12.60" data-duration="0.73" data-track-index="6" src="assets/sfx/ding.wav" data-volume="0.20"></audio>
+    <audio id="sfx-5" data-start="14.70" data-duration="0.60" data-track-index="6" src="assets/sfx/pop_clean.wav" data-volume="0.20"></audio>
+    <audio id="sfx-6" data-start="17.75" data-duration="0.42" data-track-index="6" src="assets/sfx/whoosh_subtle.wav" data-volume="0.22"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        const SLOT = 20.50;
+        const tl = gsap.timeline({ paused: true });
+
+        // 1.15s: Pure GPU transform split! Right half shows the speaker cropped full-height & centered (665..1625 -> stage 960..1920)
+        tl.to("#aroll-box", { x: 960, duration: 0.55, ease: "power3.inOut" }, 1.15);
+        tl.to("#aroll-vid", { x: -665, duration: 0.55, ease: "power3.inOut" }, 1.15);
+        tl.to("#seam", { opacity: 1, duration: 0.30 }, 1.35);
+        tl.fromTo("#q-wrap", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 1.45);
+
+        // 4.95s: Left stage swaps Question -> Framed Student B-Roll split
+        tl.to("#q-wrap", { y: -18, opacity: 0, duration: 0.28, ease: "power2.in" }, 4.85);
+        tl.fromTo("#broll-wrap", { y: 28, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.4)" }, 5.05);
+
+        // 9.75s: Left stage swaps B-Roll -> Floating white "not possible" tile
+        tl.to("#broll-wrap", { y: -18, opacity: 0, duration: 0.28, ease: "power2.in" }, 9.50);
+        tl.set("#hl-nope", { display: "block" }, 9.80);
+        tl.fromTo("#tile-nope", { y: 26, scale: 0.90, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.6)" }, 9.82);
+        tl.fromTo("#hl-nope", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 10.02);
+
+        // 12.60s: Left stage swaps to twin €2,000 + €2,500 white tiles
+        tl.to(["#tile-nope", "#hl-nope"], { scale: 0.92, opacity: 0, duration: 0.22, ease: "power2.in" }, 12.35);
+        tl.set(["#tile-nope", "#hl-nope"], { display: "none" }, 12.60);
+        tl.set(["#tile-2k", "#tile-25k"], { display: "flex" }, 12.62);
+        tl.set("#hl-2k", { display: "block" }, 12.62);
+        tl.fromTo("#tile-2k", { y: 26, scale: 0.90, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.6)" }, 12.65);
+        tl.fromTo("#hl-2k", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 12.88);
+        tl.fromTo("#tile-25k", { y: 26, scale: 0.90, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.6)" }, 14.70);
+
+        // 17.75s: Graphics exit & full-screen A-roll smoothly opens back across 1920x1080!
+        tl.to(["#tile-2k", "#tile-25k", "#hl-2k"], { y: -18, opacity: 0, duration: 0.25, ease: "power2.in" }, 17.50);
+        tl.to("#seam", { opacity: 0, duration: 0.25 }, 17.70);
+        tl.to("#aroll-box", { x: 0, duration: 0.55, ease: "power3.inOut" }, 17.75);
+        tl.to("#aroll-vid", { x: 0, duration: 0.55, ease: "power3.inOut" }, 17.75);
+
+        // Captions
+        const GROUPS = [{"start":0,"end":2.02,"text":"here? So this question before I","words":[{"text":"here?","start":0,"end":0.22},{"text":"So","start":0.22,"end":0.46},{"text":"this","start":0.54,"end":0.78},{"text":"question","start":0.78,"end":1.26},{"text":"before","start":1.42,"end":1.82},{"text":"I","start":1.82,"end":2.06}]},{"start":2.06,"end":4.02,"text":"came here, I also used to","words":[{"text":"came","start":2.06,"end":2.3},{"text":"here,","start":2.3,"end":2.7},{"text":"I","start":2.7,"end":2.86},{"text":"also","start":2.86,"end":3.18},{"text":"used","start":3.18,"end":3.5},{"text":"to","start":3.5,"end":3.82}]},{"start":4.06,"end":5.54,"text":"think a lot and I used","words":[{"text":"think","start":4.06,"end":4.38},{"text":"a","start":4.46,"end":4.62},{"text":"lot","start":4.62,"end":4.86},{"text":"and","start":4.94,"end":5.1},{"text":"I","start":5.1,"end":5.26},{"text":"used","start":5.26,"end":5.58}]},{"start":5.58,"end":7.38,"text":"to search and I used to","words":[{"text":"to","start":5.58,"end":5.74},{"text":"search","start":5.74,"end":6.22},{"text":"and","start":6.3,"end":6.62},{"text":"I","start":6.62,"end":6.86},{"text":"used","start":6.86,"end":7.18},{"text":"to","start":7.18,"end":7.42}]},{"start":7.42,"end":9.86,"text":"get many different questions.","words":[{"text":"get","start":7.42,"end":7.74},{"text":"many","start":7.98,"end":8.62},{"text":"different","start":8.78,"end":9.34},{"text":"questions.","start":9.34,"end":9.9}]},{"start":9.9,"end":11.14,"text":"Some people used to say that","words":[{"text":"Some","start":9.9,"end":10.14},{"text":"people","start":10.14,"end":10.38},{"text":"used","start":10.38,"end":10.54},{"text":"to","start":10.54,"end":10.7},{"text":"say","start":10.7,"end":10.86},{"text":"that","start":10.94,"end":11.18}]},{"start":11.18,"end":12.58,"text":"it's not possible.","words":[{"text":"it's","start":11.18,"end":11.5},{"text":"not","start":11.5,"end":11.74},{"text":"possible.","start":11.74,"end":12.62}]},{"start":12.62,"end":14.5,"text":"Some videos used to show that","words":[{"text":"Some","start":12.62,"end":12.94},{"text":"videos","start":12.94,"end":13.42},{"text":"used","start":13.42,"end":13.74},{"text":"to","start":13.74,"end":13.9},{"text":"show","start":14.06,"end":14.38},{"text":"that","start":14.38,"end":14.54}]},{"start":14.54,"end":16.1,"text":"they are earning two thousand, two","words":[{"text":"they","start":14.54,"end":14.7},{"text":"are","start":14.7,"end":14.78},{"text":"earning","start":14.86,"end":15.34},{"text":"two","start":15.34,"end":15.42},{"text":"thousand,","start":15.58,"end":15.98},{"text":"two","start":15.98,"end":16.06}]},{"start":16.14,"end":17.86,"text":"thousand five hundred euro.","words":[{"text":"thousand","start":16.14,"end":16.38},{"text":"five","start":16.46,"end":16.62},{"text":"hundred","start":16.62,"end":16.86},{"text":"euro.","start":16.94,"end":17.9}]},{"start":17.9,"end":19.7,"text":"But reality is that when you","words":[{"text":"But","start":17.9,"end":18.14},{"text":"reality","start":18.38,"end":18.86},{"text":"is","start":18.86,"end":19.1},{"text":"that","start":19.1,"end":19.42},{"text":"when","start":19.42,"end":19.58},{"text":"you","start":19.58,"end":19.74}]},{"start":19.74,"end":20.5,"text":"come here then you meet people","words":[{"text":"come","start":19.74,"end":19.98},{"text":"here","start":19.98,"end":20.22},{"text":"then","start":20.3,"end":20.5}]}];
+        const capWrap = document.getElementById("cap-wrap");
+        GROUPS.forEach(function (g) {
+          const wrap = document.createElement("div");
+          wrap.className = "cap-group";
+          const pill = document.createElement("div");
+          pill.className = "cap-pill";
+          const wEls = [];
+          g.words.forEach(function (w) {
+            const sp = document.createElement("span");
+            sp.className = "cap-word";
+            sp.textContent = w.text;
+            pill.appendChild(sp);
+            wEls.push({ el: sp, w: w });
+          });
+          wrap.appendChild(pill);
+          capWrap.appendChild(wrap);
+          tl.set(wrap, { opacity: 0, visibility: "hidden" }, 0);
+          tl.set(wrap, { visibility: "visible" }, g.start);
+          tl.fromTo(wrap, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.10 }, g.start);
+          wEls.forEach(function (item) {
+            const ws = Math.max(g.start, item.w.start);
+            const we = Math.min(g.end, Math.max(ws + 0.08, item.w.end));
+            tl.to(item.el, { color: "#FACC15", duration: 0.05 }, ws);
+            tl.to(item.el, { color: "#F8FAFC", duration: 0.08 }, we);
+          });
+          const ex = Math.max(g.start + 0.08, g.end - 0.08);
+          tl.to(wrap, { opacity: 0, duration: 0.08 }, ex);
+          tl.set(wrap, { opacity: 0, visibility: "hidden" }, g.end);
+        });
+
+        tl.set({}, {}, SLOT);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["motion-half-test"] = tl;
+      })();
+    </script>
+  </div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "_comment": "video-projects/<slug>/hyperframes.json — duration MUST equal the cleaned master duration (retimed transcript end).",
+  "name": "my-video-slug",
+  "version": "1.0.0",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 323.78
+}
