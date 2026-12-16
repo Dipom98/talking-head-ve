@@ -7,8 +7,23 @@ audio, motion-graphic beats, captions, B-roll, SFX, music ducking, verified
 render, and a complete upload package.
 
 Built around [HyperFrames](https://hyperframes.studio) compositions, FFmpeg,
-and Node scripts. Works with Kilo / Claude Code / Codex / Cursor-style agent
-tools that support skills, or manually with the included scripts.
+and Node scripts. Works with **Google Antigravity**, Claude Code, Cursor, Kilo,
+Codex, and other agent tools that support skills — or manually with the
+included scripts.
+
+## Easy Setup for Non-Coders
+
+New to coding or terminal commands? Open this folder in **Google Antigravity**
+(or Claude Code / Cursor), paste the prompt below, and let your AI set up
+everything for you automatically:
+
+```text
+Set up this Talking Head VE workspace for me on my computer:
+1. Check if Node.js (18+), FFmpeg + ffprobe, and HyperFrames CLI are installed. If anything is missing, install it for my OS (macOS / Windows / Linux) or walk me through any one-click installer step.
+2. Install the `talking-head-ve` skill from `skills/talking-head-ve/` into my agent skills folder (`.agents/skills/talking-head-ve/`).
+3. Create `.env` from `.env.example` (if it doesn't exist) and verify `node scripts/prep-project.mjs --help` and `npx hyperframes --version` work.
+4. Once ready, tell me where to drop my raw talking-head video and ask which Style (1–5) I want to use.
+```
 
 ## What's inside
 
@@ -26,13 +41,13 @@ tools that support skills, or manually with the included scripts.
 
 ## The 5 styles
 
-| Style | Name | Use it when |
-|---|---|---|
-| 1 | Classic Documentary Overlay | Graded documentary explainers, frosted-glass cards, paper takeovers |
-| 2 | Clean Left-Flank Native Overlay | Native phone colour, transparent text, cards locked to the open flank, zero cards over B-roll |
-| 3 | Warm-Cream Morphing PiP Studio | Fast hooks, morphing speaker card/PiP beside tiles and framed B-roll |
-| 4 | Full-Body Cropped Split-Screen Studio | Speaker stays 100% life-size; transient split bursts (~5–8 s) only when new info appears |
-| 5 | Bold Catchy Shorts (1080×1920) | Vertical clips from long-form: hook badge, punch-ins, big active-word captions |
+| Style | Name | Use it when | Before / After Preview |
+|---|---|---|---|
+| **1** | **Classic Documentary Overlay** | Graded documentary explainers, frosted-glass cards, paper takeovers | ![Style 1 Before/After](assets/previews/style-01-doc-classic.gif) |
+| **2** | **Clean Left-Flank Native Overlay** | Native phone colour, transparent text, cards locked to the open flank, zero cards over B-roll | ![Style 2 Before/After](assets/previews/style-02-iphone-clean-left.gif) |
+| **3** | **Warm-Cream Morphing PiP Studio** | Fast hooks, morphing speaker card/PiP beside tiles and framed B-roll | ![Style 3 Before/After](assets/previews/style-03-cream-morph-pip.gif) |
+| **4** | **Full-Body Cropped Split-Screen Studio** | Speaker stays 100% life-size; transient split bursts (~5–8 s) only when new info appears | ![Style 4 Before/After](assets/previews/style-04-halfscreen-crop-split.gif) |
+| **5** | **Bold Catchy Shorts (1080×1920)** | Vertical clips from long-form: hook badge, punch-ins, big active-word captions | ![Style 5 Before/After](assets/previews/style-05-shorts-bold-captions.gif) |
 
 Full rules per style live in `style-library/styles/<style>/DESIGN.md` (filled
 from the style references) and `skills/talking-head-ve/references/`.
@@ -42,8 +57,7 @@ from the style references) and `skills/talking-head-ve/references/`.
 ### 1. Requirements
 - Node.js 18+, FFmpeg + ffprobe on PATH
 - HyperFrames CLI: `npm i -g hyperframes` (or use `npx hyperframes …`)
-- macOS `avconvert` (ships with macOS) for the native-colour styles 2/3/4 — on
-  Windows/Linux use the FFmpeg SDR conversion in `references/color-and-audio.md`
+- **Colour conversion (automatic by OS):** Uses `avconvert` on macOS for native-colour Styles 2/3/4 and automatically falls back to FFmpeg SDR conversion on Windows/Linux (`node scripts/convert-sdr.mjs <in> <out>`)
 - Optional API keys in `.env`: `PIXABAY_API_KEY`, `FREESOUND_CLIENT_ID`,
   `FREESOUND_API_KEY` (see `.env.example`); YouTube OAuth only for auto-upload
 
@@ -80,16 +94,6 @@ video-projects/<slug>/
   DESIGN.md  VERIFY.md  PRODUCTION_REPORT.md  ASSET_LICENSING.md  YOUTUBE_UPLOAD_PACKAGE.md
   hyperframes.json  index.html
 ```
-
-## Publishing this pack to GitHub
-This folder is a self-contained repo root:
-```bash
-cd "talking head VE"
-git init && git add . && git commit -m "Talking Head VE — all-in-one talking-head editing skill"
-gh repo create talking-head-ve --public --source=. --push   # or create the repo in the GitHub UI and push
-```
-`.gitignore` already excludes `.env`, renders, OAuth tokens and raw media.
-Never commit `client_secret.json` / `tokens.json` (see `docs/SETUP.md`).
 
 ## Honest limitations
 - An automated detector *proposes* cuts; a human/agent must audit every

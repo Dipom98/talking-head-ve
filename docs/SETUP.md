@@ -6,10 +6,11 @@
 | Node.js 18+ | scripts + HyperFrames CLI | nodejs.org / package manager |
 | FFmpeg + ffprobe | probe, cuts, grade, loudness, QC | `brew install ffmpeg` (macOS) / ffmpeg.org |
 | HyperFrames CLI | transcribe, lint/validate/inspect, render | `npm i -g hyperframes` (or `npx hyperframes`) |
-| macOS `avconvert` | native SDR conversion for Styles 2–5 (ships with macOS) | built-in: `/usr/bin/avconvert` |
+| SDR conversion | native SDR conversion for Styles 2–5 | Automatic via `node scripts/convert-sdr.mjs` (`avconvert` on macOS, FFmpeg SDR fallback on Windows/Linux) |
 
-Windows/Linux: skip avconvert; use the FFmpeg SDR conversion in
-`references/color-and-audio.md` and accept the slightly different rendition.
+`scripts/convert-sdr.mjs` automatically detects your OS and uses Apple
+`avconvert` on macOS or falls back to FFmpeg `bt709` SDR conversion on
+Windows/Linux (no manual troubleshooting needed).
 
 ## API keys (`.env` — copy `.env.example`)
 - `PIXABAY_API_KEY` — B-roll search (free Pixabay account → API access).

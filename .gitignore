@@ -10,12 +10,20 @@ out/
 .youtube-oauth/
 client_secret*.json
 tokens.json
-# media / renders — keep the repo light
+*oauth*.json
+*.pem
+*.key
+# media / renders — keep the repo light (previews in assets/previews/ are tracked)
 *.mp4
 *.mov
+*.mkv
+*.avi
+*.m4a
+*.mp3
 *.wav
 !assets/sfx/*.wav
 *.srt
 video-projects/*/assets/*.mp4
+video-projects/*/assets/*.mov
 video-projects/*/renders/
 video-projects/*/.hyperframes/

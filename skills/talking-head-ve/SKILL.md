@@ -62,10 +62,13 @@ Then, in order:
    candidate *in context*; keep intentional emphasis/rhetoric, cut true
    stutters/false starts/retakes. Write `assets/approved-cuts.json`, apply,
    verify duration again.
-4. **Colour** — `references/color-and-audio.md`. Styles 2/3/4: native SDR
-   (`avconvert -p Preset1920x1080` on macOS for HDR phone footage; keep SDR
-   sources native). Style 1: FFmpeg HLG→bt709 Option-C grade. Zero stylised
-   LUT/vignette unless the style says so.
+4. **Colour** — `references/color-and-audio.md`. Styles 2/3/4: native SDR — run
+   `node scripts/convert-sdr.mjs <in> <out>` for HDR phone footage (it
+   automatically uses macOS `avconvert -p Preset1920x1080` when available and
+   falls back to FFmpeg `bt709` SDR conversion on Windows/Linux without manual
+   troubleshooting; keep already-SDR sources native). Style 1: FFmpeg
+   HLG→bt709 Option-C grade. Zero stylised LUT/vignette unless the style says
+   so.
 5. **Audio** — vocal chain + loudnorm to **−14 LUFS / −1.0 dBTP** (recipe in
    `references/color-and-audio.md`). BGM: fresh, mood-matched CC0 track,
    looped/trimmed to length, **sidechain-ducked under speech**; SFX from the

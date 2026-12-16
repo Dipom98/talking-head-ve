@@ -3,13 +3,15 @@
 ## Colour pipelines
 ### Native SDR — Styles 2/3/4/5 (default)
 Preserves the phone's look exactly (skin, sky, contrast). Zero LUTs/curves.
-- macOS, HDR (HLG) source: `/usr/bin/avconvert -p Preset1920x1080 -s <in.mov> -o <out.mov>`
-  then treat as SDR bt709. Verify: `color_transfer=bt709` (not `arib-std-b67`).
-- SDR source (already bt709 `.mp4`): keep native, no conversion.
-- No `avconvert` (Windows/Linux): FFmpeg SDR conversion
+Run the cross-platform helper — it automatically detects the OS and picks the right pipeline:
+```bash
+node scripts/convert-sdr.mjs <in.mov> <out.mov>
+```
+- **macOS (`darwin` + `/usr/bin/avconvert`)**: automatically runs `/usr/bin/avconvert -p Preset1920x1080 -s <in.mov> -o <out.mov>` for HDR (HLG) sources. Verify: `color_transfer=bt709` (not `arib-std-b67`).
+- **Windows / Linux (automatic FFmpeg fallback)**: when `avconvert` is not present, automatically runs FFmpeg SDR conversion:
   `colorspace=all=bt709:iall=bt2020:itrc=bt2020-10:trc=bt709:format=yuv420p`
-  — expect a slightly different (ffmpeg-neutral) rendition vs Apple ColorSync;
-  pick one pipeline per project and stay consistent.
+  — expect a slightly different (ffmpeg-neutral) rendition vs Apple ColorSync; pick one pipeline per project and stay consistent.
+- **SDR source (already bt709 `.mp4`)**: kept native with no tone-mapping.
 
 ### Option C grade — Style 1
 For flat HDR footage that needs documentary contrast:

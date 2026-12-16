@@ -54,7 +54,8 @@ const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=dura
 const probeJson = JSON.parse(probe.stdout || "{}");
 const dur = parseFloat(probeJson.format?.duration || "0");
 
-const ebur = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", rawPath, "-vn", "-af", "ebur128=peak=true", "-f", "null", "/dev/null"], { encoding: "utf8" });
+const nullSink = process.platform === "win32" ? "NUL" : "/dev/null";
+const ebur = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", rawPath, "-vn", "-af", "ebur128=peak=true", "-f", "null", nullSink], { encoding: "utf8" });
 const eburTail = (ebur.stderr || "").split(/\r?\n/).slice(-12).join("\n");
 
 // 2. Extract 1 combined 2x2 framing contact sheet (Apple ColorSync-safe via neutral colorspace for instant crop measurement)
